@@ -1,5 +1,9 @@
 # Testing local images
 
+## Prerequisites
+
+* Follow the steps described in [How To Build](https://github.com/Igalia/balena-browser-wpe#how-to-build)
+
 ## Build a local version of the `balena-browser-wpe` block
 
 * _(optional)_ Set a `bitbake_local.conf` with local settings:
