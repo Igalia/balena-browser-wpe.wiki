@@ -1,0 +1,63 @@
+# Testing local images
+
+## Build a local version of the `balena-browser-wpe` block
+
+* _(optional)_ Set a `bitbake_local.conf` with local settings:
+
+``` sh
+SSTATE_DIR = "/home/psaavedra/yocto/sstate-cache/${LAYERSERIES_CORENAMES}"
+DL_DIR = "/home/psaavedra/yocto/downloads/${LAYERSERIES_CORENAMES}"
+
+# Default to setting automatically based on cpu count
+BB_NUMBER_THREADS = "16"
+
+# Default to setting automatically based on cpu count
+PARALLEL_MAKE = "-j 12"
+```
+
+* Build the block image and push it to the Docker public hub:
+
+``` sh
+export ARCH=arm32v7
+export MACHINE=raspberrypi3
+
+export REGISTRY=docker.io
+export REGISTRY_PATH=psaavedra
+export REGISTRY_USER=psaavedra
+export REGISTRY_PASSWORD='XXXXXX'
+export BITBAKE_LOCAL_CONF="/home/psaavedra/yocto/bitbake_local.conf"
+
+export VERSION="$(git describe --dirty --always)-r1"
+
+[ -e build ] && rm -rf build
+./build.sh
+
+sudo -E ./import.sh
+sudo -E bash -x ./push.sh
+```
+
+## Test `balena-wpe` replacing the `balena-browser-wpe` with the latest custom image created:
+
+
+* Go to `balena-wpe` Git local clone:
+* Do this local change in `wpe/Dockerfile.template`:
+
+``` diff
+diff --git a/wpe/Dockerfile.template b/wpe/Dockerfile.template
+index 998158b..c6b4bbf 100644
+--- a/wpe/Dockerfile.template
++++ b/wpe/Dockerfile.template
+@@ -1,4 +1,4 @@
+-FROM igalia/balena-browser-wpe:%%BALENA_MACHINE_NAME%%-fde567d
++FROM psaavedra/balena-browser-wpe
+ 
+ COPY wpe-init /wpe-init
+ RUN chmod +x /wpe-init
+```
+
+* Set the local device in developer mode and push the block image to it:
+
+``` sh
+balena device local-mode 435ff7aaf5466e16sdfdsfds754347b6
+balena push 192.168.1.200
+```
