@@ -19,6 +19,8 @@ BB_NUMBER_THREADS = "16"
 PARALLEL_MAKE = "-j 12"
 ```
 
+* **Do your local changes**
+
 * Build the block image and push it to the Docker public hub:
 
 ``` sh
