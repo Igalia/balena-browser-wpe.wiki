@@ -65,5 +65,12 @@ index 998158b..c6b4bbf 100644
 
 ``` sh
 balena device local-mode 435ff7aaf5466e16sdfdsfds754347b6
-balena push 192.168.1.200
+balena push 192.168.1.200  # --env WPE_WESTON_OUTPUT_MAX_WIDTH=1280 --env WPE_WESTON_OUTPUT_MAX_HEIGHT=800
+```
+
+* Entering in the updated block
+
+```sh
+balena ssh 192.168.1.200
+root@0638f7a:~# balena exec -it wpe_3_1_localrelease ls -l /
 ```
