@@ -34,7 +34,7 @@
    1. Check the generated `balena/image.manifest` file to know the version of the relevant components:
 
       ```sh
-      cat balena/image.manifest | grep -E "cog |wpewebkit |libwpe |libwpebackend-fdo |wayland |libegl-mesa |gstreamer1.0 |libgles2-mesa "
+      cat balena/image.manifest | grep -E "cog |wpewebkit |libwpe |libwpebackend-fdo |wayland |libegl-mesa |gstreamer1.0 |libgles2-mesa " | awk '{ print $1" "$3 }'
       ```
 
    1. Create a temporary branch `example_branch`
