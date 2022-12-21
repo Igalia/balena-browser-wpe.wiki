@@ -54,8 +54,8 @@ index 998158b..c6b4bbf 100644
 +++ b/wpe/Dockerfile.template
 @@ -1,4 +1,4 @@
 -FROM igalia/balena-browser-wpe:%%BALENA_MACHINE_NAME%%-fde567d
-+FROM psaavedra/balena-browser-wpe
- 
++FROM psaavedra/balena-browser-wpe:raspberrypi3-b9e4e6e-dirty-r1
+
  COPY wpe-init /wpe-init
  RUN chmod +x /wpe-init
 ```
