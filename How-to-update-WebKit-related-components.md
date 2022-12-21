@@ -59,4 +59,4 @@
       * `Change-type: major|minor|patch` according with the relevance of the change (see: https://semver.org/#summary)
 
    1. Create the Pull Request
-   1. Get an *Approval* before the **Rebase+Merge** or set the `Unreviewed change` text as part of the commit (only for commiters).
+   1. Get an *Approval* before the **Rebase+Merge** or set the `Unreviewed change` text as part of the commit (only for committers).
