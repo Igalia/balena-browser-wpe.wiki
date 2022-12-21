@@ -63,5 +63,14 @@ repo manifest -r --no-local-manifests  --suppress-dest-branch  --suppress-upstre
 
       * `Change-type: major|minor|patch` according with the relevance of the change (see: https://semver.org/#summary). For the case of updating to a new Yocto release the *Change-type* will be always **major**.
 
+   1. Finally, you probably will be interested on create a version commit. Use the following instructions to do it:
+
+      ```
+      balena-versionist
+      git add CHANGELOG.md  VERSION  balena.yml
+      git commit -m "v$(cat VERSION)"
+      ```
+
+
    1. Create the Pull Request
    1. Get an *Approval* before the **Rebase+Merge** or set the `Unreviewed change` text as part of the commit (only for committers).
