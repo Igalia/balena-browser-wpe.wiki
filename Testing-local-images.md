@@ -38,7 +38,6 @@ export VERSION="$(git describe --dirty --always)-r1"
 [ -e build ] && rm -rf build
 ./build.sh
 
-sudo -E ./import.sh
 sudo -E bash -x ./push.sh
 ```
 
