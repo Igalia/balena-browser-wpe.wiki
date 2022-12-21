@@ -24,7 +24,7 @@ PARALLEL_MAKE = "-j 12"
 * Build the block image and push it to the Docker public hub:
 
 ``` sh
-export ARCH=arm32v7
+export ARCH=armv7hf
 export MACHINE=raspberrypi3
 
 export REGISTRY=docker.io
