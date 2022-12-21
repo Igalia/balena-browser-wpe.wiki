@@ -68,4 +68,13 @@
       ```
 
    1. Create the Pull Request
+
+
+      ```
+      $ git push origin to_langdale
+      ...
+      remote: Create a pull request for 'to_langdale' on GitHub by visiting:
+      remote:      https://github.com/Igalia/balena-browser-wpe/pull/new/to_langdale
+      ```
+
    1. Get an *Approval* before the **Rebase+Merge** or set the `Unreviewed change` text as part of the commit (only for committers).
